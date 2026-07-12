@@ -10,6 +10,18 @@ export interface ChatItem {
     deletedAt: string | null;
 }
 
+export interface FileItem {
+    id: string;
+    userId: string;
+    chatId?: string;
+    fileName: string;
+    fileUrl: string;
+    mimeType: string;
+    fileSize: number;
+    status: string;
+    createdAt: string;
+}
+
 export interface MessageItem {
     id: string;
     chatId: string;
@@ -17,6 +29,7 @@ export interface MessageItem {
     content: string;
     citations?: any;
     createdAt: string;
+    files?: FileItem[];
 }
 
 export interface GetChatsResponse {
@@ -59,7 +72,8 @@ export const getChatMessages = async (chatId: string, limit?: number): Promise<G
 export const sendMessage = async (
     chatId: string,
     message: string,
-    files?: File[]
+    files?: File[],
+    existingFileIds?: string[]
 ): Promise<SendMessageResponse> => {
     const formData = new FormData();
     formData.append("message", message);
@@ -67,6 +81,9 @@ export const sendMessage = async (
         files.forEach((file) => {
             formData.append("files", file);
         });
+    }
+    if (existingFileIds && existingFileIds.length > 0) {
+        formData.append("existingFileIds", JSON.stringify(existingFileIds));
     }
     const res = await api.post(`/messages/send/${chatId}`, formData, {
         headers: {
@@ -83,6 +100,11 @@ export const renameChat = async (chatId: string, title: string): Promise<{ succe
 
 export const deleteChat = async (chatId: string): Promise<{ success: boolean; data: ChatItem }> => {
     const res = await api.delete(`/chats/delete/${chatId}`);
+    return res.data;
+};
+
+export const getUserVaultFiles = async (): Promise<{ success: boolean; data: FileItem[] }> => {
+    const res = await api.get("/chats/files/vault");
     return res.data;
 };
 

@@ -4,12 +4,16 @@ import { Stethoscope, Sparkles, Copy, Check } from "lucide-react";
 import { getInitials } from "@/helpers";
 import ReactMarkdown from "react-markdown";
 import { toast } from "sonner";
+import type { FileItem } from "@/api/chat";
+import FileChip from "@/components/ui/FileChip";
+
 
 export interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
   time: string;
+  files?: FileItem[];
 }
 
 interface ChatMessagesProps {
@@ -133,6 +137,19 @@ export default function ChatMessages({
                         </ReactMarkdown>
                       )}
                     </div>
+                    {msg.files && msg.files.length > 0 && (
+                      <div className={`flex flex-wrap gap-2 mt-2 w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                        {msg.files.map((file) => (
+                          <FileChip
+                            key={file.id}
+                            fileName={file.fileName}
+                            fileSize={file.fileSize || 0}
+                            mimeType={file.mimeType}
+                            href={file.fileUrl}
+                          />
+                        ))}
+                      </div>
+                    )}
                     <div className="flex items-center gap-2 px-1 mt-0.5 min-h-[16px]">
                       <span className="text-[10px] text-zinc-650">{msg.time}</span>
                       <button

@@ -118,7 +118,6 @@ export default function ChatSidebar({ isOpen, onLogout, isLoggingOut }: ChatSide
     }
   };
 
-  console.log("nextCursor", nextCursor)
 
 
   // use observer for infinite loading

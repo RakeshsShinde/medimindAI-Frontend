@@ -90,7 +90,7 @@ export const fetchChatMessagesThunk = createAsyncThunk(
 export const sendMessageThunk = createAsyncThunk(
     "chat/sendMessage",
     async (
-        { chatId, message, files }: { chatId: string; message: string; files?: File[] },
+        { chatId, message, files, existingFileIds }: { chatId: string; message: string; files?: File[]; existingFileIds?: string[] },
         { dispatch, rejectWithValue }
     ) => {
         try {
@@ -106,6 +106,9 @@ export const sendMessageThunk = createAsyncThunk(
                 files.forEach((file) => {
                     formData.append("files", file);
                 });
+            }
+            if (existingFileIds && existingFileIds.length > 0) {
+                formData.append("existingFileIds", JSON.stringify(existingFileIds));
             }
 
             // Initialize the stream message in Redux
