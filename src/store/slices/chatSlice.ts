@@ -7,6 +7,7 @@ import {
     deleteChat,
     type ChatItem,
     type MessageItem,
+    type ToolData,
 } from "../../api/chat";
 import { toast } from "sonner";
 
@@ -139,7 +140,6 @@ export const sendMessageThunk = createAsyncThunk(
             while (true) {
                 const { done, value } = await reader.read();
                 if (done) break;
-
                 buffer += decoder.decode(value, { stream: true });
                 const parts = buffer.split("\n\n");
                 buffer = parts.pop() || "";
@@ -156,6 +156,9 @@ export const sendMessageThunk = createAsyncThunk(
                             const parsed = JSON.parse(dataStr);
                             if (parsed.error) {
                                 throw new Error(parsed.error);
+                            }
+                            if (parsed.toolResult) {
+                                dispatch(setStreamMessageToolData({ chatId, toolData: parsed.toolResult }));
                             }
                             if (parsed.text) {
                                 accumulatedAnswer += parsed.text;
@@ -318,6 +321,11 @@ const chatSlice = createSlice({
                 }
             }
         },
+        setStreamMessageToolData(state, action: PayloadAction<{ chatId: string; toolData: ToolData }>) {
+            const { chatId, toolData } = action.payload;
+            const msg = state.messages[chatId]?.find(m => m.id === "temp-assistant-loading");
+            if (msg) msg.toolData = toolData;
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -405,6 +413,8 @@ const chatSlice = createSlice({
                 const msgs = state.messages[chatId];
                 if (msgs) {
                     const index = msgs.findIndex((m) => m.id === "temp-assistant-loading");
+                    // Grab any toolData stored on the temp message before replacing it
+                    const toolData = index !== -1 ? msgs[index].toolData : undefined;
                     if (index !== -1) {
                         msgs[index] = {
                             id: "assistant-" + Date.now(),
@@ -412,6 +422,7 @@ const chatSlice = createSlice({
                             role: "assistant",
                             content: answer,
                             createdAt: new Date().toISOString(),
+                            toolData,   // preserve structured tool result
                         };
                     } else {
                         msgs.push({
@@ -462,7 +473,8 @@ export const {
     removeStagedFile,
     clearStagedFiles,
     initAssistantStreamMessage,
-    updateStreamMessageContent
+    updateStreamMessageContent,
+    setStreamMessageToolData,
 } = chatSlice.actions;
 export default chatSlice.reducer;
 

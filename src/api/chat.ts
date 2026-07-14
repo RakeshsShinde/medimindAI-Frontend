@@ -22,6 +22,11 @@ export interface FileItem {
     createdAt: string;
 }
 
+export interface ToolData {
+    type: string;   // e.g. "bmi_calculator"
+    data: any;
+}
+
 export interface MessageItem {
     id: string;
     chatId: string;
@@ -30,6 +35,7 @@ export interface MessageItem {
     citations?: any;
     createdAt: string;
     files?: FileItem[];
+    toolData?: ToolData;   // populated for tool-backed responses
 }
 
 export interface GetChatsResponse {
