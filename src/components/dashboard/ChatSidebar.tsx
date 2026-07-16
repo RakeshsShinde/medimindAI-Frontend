@@ -126,7 +126,7 @@ export default function ChatSidebar({ isOpen, onLogout, isLoggingOut }: ChatSide
 
     const observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        dispatch(fetchRecentChatsThunk(nextCursor))
+        dispatch(fetchRecentChatsThunk(nextCursor ?? undefined))
       }
     }, {
       threshold: 0.5

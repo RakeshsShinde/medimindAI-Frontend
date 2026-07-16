@@ -1,4 +1,4 @@
-import { Scale, TrendingUp, Heart } from "lucide-react";
+import { Scale, Heart } from "lucide-react";
 
 // ── BMIData shape (mirrors the backend bmi.tool.ts BMIData interface) ─────────
 export interface BMIData {
