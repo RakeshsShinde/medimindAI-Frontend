@@ -26,7 +26,7 @@ export default function DashboardPage() {
   const navigate = useNavigate();
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 768);
   const [input, setInput] = useState("");
   const [dragActive, setDragActive] = useState(false);
   const dragCounter = useRef(0);
@@ -174,6 +174,7 @@ export default function DashboardPage() {
       {/* ── LEFT SIDEBAR ── */}
       <ChatSidebar
         isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
         onLogout={handleLogout}
         isLoggingOut={isLoggingOut}
       />
@@ -274,8 +275,8 @@ export default function DashboardPage() {
                         key={file.id}
                         onClick={() => handleToggleLibraryFile(file.id)}
                         className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer select-none ${isSelected
-                            ? "bg-blue-600/10 border-blue-500/50 text-white"
-                            : "bg-zinc-850/45 border-zinc-800/60 hover:bg-zinc-800/40 hover:border-zinc-750 text-zinc-300"
+                          ? "bg-blue-600/10 border-blue-500/50 text-white"
+                          : "bg-zinc-850/45 border-zinc-800/60 hover:bg-zinc-800/40 hover:border-zinc-750 text-zinc-300"
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
