@@ -78,19 +78,6 @@ export default function ChatHeader({
           </div>
           <DropdownMenuSeparator className="bg-zinc-800/60 my-1" />
           <DropdownMenuItem
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 focus:bg-zinc-800/70 focus:text-white cursor-pointer transition-colors text-sm"
-            onClick={() => toast.info("Profile is under construction.")}
-          >
-            <User className="w-4 h-4 text-zinc-400 shrink-0" /> My Profile
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 focus:bg-zinc-800/70 focus:text-white cursor-pointer transition-colors text-sm"
-            onClick={() => toast.info("Settings is under construction.")}
-          >
-            <Settings className="w-4 h-4 text-zinc-400 shrink-0" /> Settings
-          </DropdownMenuItem>
-          <DropdownMenuSeparator className="bg-zinc-800/60 my-1" />
-          <DropdownMenuItem
             disabled={isLoggingOut}
             className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 focus:bg-rose-500/10 focus:text-rose-300 cursor-pointer transition-colors text-sm disabled:opacity-40"
             onClick={onLogout}
