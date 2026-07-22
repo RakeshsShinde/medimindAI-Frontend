@@ -2,8 +2,6 @@ import { useAppSelector } from "@/store";
 import {
   ChevronLeft,
   MessageSquare,
-  User,
-  Settings,
   LogOut,
 } from "lucide-react";
 import {
@@ -15,7 +13,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { getInitials } from "@/helpers";
-import { toast } from "sonner";
 
 interface ChatHeaderProps {
   sidebarOpen: boolean;
